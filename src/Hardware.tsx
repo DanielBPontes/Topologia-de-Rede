@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { Activity, Box, Camera, Cloud, Computer, Cpu, HardDrive, Laptop, Network, PanelsTopLeft, Phone, Printer, Router, Server, Shield, Wifi, Zap } from 'lucide-react'
 import type { Kind, Model } from './domain'
 
@@ -14,7 +15,7 @@ const jacks = (count: number, start: number, y: number, step: number, width: num
   <g key={i}><rect x={start + i * step} y={y} width={width} height="5" rx=".5" fill="#172234" stroke="#6d819d" strokeWidth=".48" /><path d={`M${start + i * step + 1} ${y + 1}h${width - 2}`} stroke="#bc9d63" strokeWidth=".55" /></g>,
 )
 
-export function Hardware({ kind, compact = false }: { kind: Kind; compact?: boolean }) {
+export const Hardware = memo(function Hardware({ kind, compact = false }: { kind: Kind; compact?: boolean }) {
   let artwork
   switch (kind) {
     case 'isp':
@@ -63,7 +64,7 @@ export function Hardware({ kind, compact = false }: { kind: Kind; compact?: bool
       artwork = <><path d="m8 17 8-7h48l8 7v15H8Z" fill="#3e526b" stroke="#8099ba" /><path d="m8 17 8-7h48l8 7Z" fill="#7087a3" /><rect x="12" y="20" width="56" height="9" rx=".7" fill="#283a51" />{kind === 'patch' ? jacks(12, 14, 22, 4.4, 3.5) : <>{lights(5, 17, 25, 5)}<path d="M43 22h20m-20 4h20" stroke="#647c9a" strokeWidth=".8" strokeDasharray="2 1" /></>}</>
   }
   return <svg className={compact ? 'hardware compact' : 'hardware'} viewBox="0 0 80 44" fill="none" aria-hidden="true">{artwork}</svg>
-}
+})
 
 export function EquipmentArt({ model, side = 'front' }: { model: Model; side?: 'front' | 'rear' }) {
   const image = side === 'front' ? model.front : model.rear
